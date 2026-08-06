@@ -1,6 +1,7 @@
 import jwt from 'jsonwebtoken';
 import User from '../models/userModel.js';
 import bcrypt from 'bcrypt';
+import { env } from '../config/env.js';
 import {
   generateAccessToken,
   generateRefreshToken,
@@ -75,7 +76,7 @@ const refreshToken = async (req, res) => {
   }
 
   try {
-    const decoded = jwt.verify(refreshToken, process.env.JWT_REFRESH_SECRET);
+    const decoded = jwt.verify(refreshToken, env.jwtRefreshSecret);
 
     const user = await User.findById(decoded.userId);
 

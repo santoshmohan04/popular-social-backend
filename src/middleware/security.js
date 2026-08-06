@@ -38,7 +38,8 @@ export function applySecurityMiddleware(app, allowedOrigins) {
             "CORS_FORBIDDEN"
           )
         );
-      }
+      },
+      credentials: true
     })
   );
 }

@@ -2,7 +2,7 @@ import { AppError } from "../utils/errors.js";
 
 export function validateBody(schema) {
   return (req, res, next) => {
-    const result = schema.safeParse(req.body);
+    const result = schema.safeParse({ body: req.body });
     if (!result.success) {
       const issues = result.error.issues ?? result.error.errors ?? [];
       const message = issues
@@ -11,7 +11,7 @@ export function validateBody(schema) {
       return next(new AppError(message, 400, "VALIDATION_ERROR"));
     }
 
-    req.body = result.data;
+    req.body = result.data.body;
     next();
   };
 }

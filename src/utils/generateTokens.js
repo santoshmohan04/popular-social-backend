@@ -1,13 +1,14 @@
 import jwt from 'jsonwebtoken';
+import { env } from '../config/env.js';
 
 const generateAccessToken = (userId) => {
-  return jwt.sign({ userId }, process.env.JWT_SECRET, {
+  return jwt.sign({ userId }, env.jwtSecret, {
     expiresIn: '15m', // Short-lived access token
   });
 };
 
 const generateRefreshToken = (userId) => {
-  return jwt.sign({ userId }, process.env.JWT_REFRESH_SECRET, {
+  return jwt.sign({ userId }, env.jwtRefreshSecret, {
     expiresIn: '7d', // Long-lived refresh token
   });
 };
