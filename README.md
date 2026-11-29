@@ -45,6 +45,8 @@ Create `.env` file with the following values:
 | `limit`   | number | `20`    | Items per page (max 100)        |
 | `sort`    | string | `desc`  | Sort direction: `asc` or `desc` |
 
+Invalid values return the standard `VALIDATION_ERROR` response with HTTP 400. `limit` must be between 1 and 100, and `page` must be a positive integer. Each post includes a stable `id` string in addition to its MongoDB fields.
+
 Response includes a `pagination` envelope:
 
 ```json

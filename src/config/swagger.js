@@ -175,12 +175,13 @@ export const swaggerDocument = {
         tags: ['Posts'],
         summary: 'List posts',
         parameters: [
-          { name: 'page', in: 'query', schema: { type: 'integer', default: 1 } },
-          { name: 'limit', in: 'query', schema: { type: 'integer', default: 20 } },
-          { name: 'sort', in: 'query', schema: { type: 'string', default: 'desc' } },
+          { name: 'page', in: 'query', schema: { type: 'integer', minimum: 1, default: 1 } },
+          { name: 'limit', in: 'query', schema: { type: 'integer', minimum: 1, maximum: 100, default: 20 } },
+          { name: 'sort', in: 'query', schema: { type: 'string', enum: ['asc', 'desc'], default: 'desc' } },
         ],
         responses: {
-          '200': { description: 'A paginated list of posts' },
+          '200': { description: 'A paginated list of posts. Each post includes a stable `id` field.' },
+          '400': { description: 'Invalid pagination or sort query' },
         },
       },
     },

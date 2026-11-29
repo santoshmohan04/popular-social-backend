@@ -5,9 +5,10 @@ import {
 } from "../controllers/imageController.js";
 import { getPosts, uploadPost } from "../controllers/postController.js";
 import { asyncHandler } from "../middleware/asyncHandler.js";
-import { validateBody } from "../middleware/validate.js";
+import { validateBody, validateQuery } from "../middleware/validate.js";
 import authRoutes from './authRoutes.js';
 import { createPostSchema } from "../schemas/postSchema.js";
+import { listPostsQuerySchema } from "../schemas/feedSchema.js";
 
 export function createV1Router({ upload, getBucket, getFilesCollection }) {
   const router = express.Router();
@@ -31,7 +32,7 @@ export function createV1Router({ upload, getBucket, getFilesCollection }) {
     validateBody(createPostSchema),
     asyncHandler(uploadPost)
   );
-  router.get("/posts", asyncHandler(getPosts));
+  router.get("/posts", validateQuery(listPostsQuerySchema), asyncHandler(getPosts));
 
   return router;
 }

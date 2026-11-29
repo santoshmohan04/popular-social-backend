@@ -6,9 +6,9 @@ export function notFoundHandler(req, res) {
 }
 
 export function errorHandler(err, req, res, next) {
-  const statusCode = err.statusCode || 500;
-  const code = err.code || "INTERNAL_SERVER_ERROR";
-  const message = err.message || "Unexpected error";
+  const statusCode = err.statusCode || (err.name === "MulterError" ? 400 : 500);
+  const code = err.code || (err.name === "MulterError" ? "UPLOAD_ERROR" : "INTERNAL_SERVER_ERROR");
+  const message = statusCode >= 500 ? "Unexpected error" : (err.message || "Request failed");
 
   logger.error("Request failed", {
     method: req.method,

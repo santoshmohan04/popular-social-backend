@@ -1,4 +1,5 @@
 import multer from "multer";
+import { AppError } from "../utils/errors.js";
 
 const allowedMimeTypes = new Set([
   "image/jpeg",
@@ -19,7 +20,7 @@ export function createUploadMiddleware({ maxUploadSizeMb }) {
         return;
       }
 
-      cb(new Error("Unsupported file type"));
+      cb(new AppError("Unsupported image type", 400, "UNSUPPORTED_IMAGE_TYPE"));
     }
   });
 }
